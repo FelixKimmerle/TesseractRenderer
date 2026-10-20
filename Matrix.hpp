@@ -30,7 +30,7 @@ public:
     unsigned int GetWidth() const;
     unsigned int GetHeight() const;
     Matrix<T> &operator=(const std::vector<std::vector<T>> &p_Data);
-    Vector<T> AsVector();
+    Vector<T> AsVector() const;
 };
 
 template <typename T>
@@ -110,15 +110,15 @@ Matrix<T> Matrix<T>::operator*(const Matrix<T> &p_Other) const
         Matrix res(m_uiWidth, p_Other.m_uiHeight);
         for (unsigned int x = 0; x < m_uiWidth; x++)
         {
-            std::vector<float> row(p_Other.m_uiHeight);
+            std::vector<T> row(p_Other.m_uiHeight);
             for (unsigned int y = 0; y < p_Other.m_uiHeight; y++)
             {
                 for (unsigned int k = 0; k < p_Other.m_uiWidth; k++)
                 {
                     row[y] += m_Data[x][k] * p_Other.m_Data[k][y];
                 }
-                res.m_Data[x] = row;
             }
+            res.m_Data[x] = row;
         }
         return res;
     }
@@ -134,18 +134,18 @@ void Matrix<T>::operator*=(const Matrix<T> &p_Other)
 {
     if (m_uiHeight == p_Other.m_uiWidth)
     {
-        std::vector<std::vector<float>> res(m_uiWidth, std::vector<float>(p_Other.m_uiHeight, 0));
+        std::vector<std::vector<T>> res(m_uiWidth, std::vector<T>(p_Other.m_uiHeight, 0));
         for (unsigned int x = 0; x < m_uiWidth; x++)
         {
-            std::vector<float> row(p_Other.m_uiHeight);
+            std::vector<T> row(p_Other.m_uiHeight);
             for (unsigned int y = 0; y < p_Other.m_uiHeight; y++)
             {
                 for (unsigned int k = 0; k < p_Other.m_uiWidth; k++)
                 {
                     row[y] += m_Data[x][k] * p_Other.m_Data[k][y];
                 }
-                res[x] = row;
             }
+            res[x] = row;
         }
         m_uiHeight = p_Other.m_uiHeight;
         m_Data = res;
@@ -157,7 +157,7 @@ void Matrix<T>::operator*=(const Matrix<T> &p_Other)
 }
 
 template <typename T>
-Vector<T> Matrix<T>::AsVector()
+Vector<T> Matrix<T>::AsVector() const
 {
     if (m_uiHeight == 1)
     {
