@@ -19,7 +19,7 @@ The 16 vertices of the tesseract are the points `(±1, ±1, ±1, ±1)`. Every fr
 
 ## Building
 
-You need a C++17 compiler, CMake ≥ 3.28 and git. [SFML 3](https://www.sfml-dev.org/) is downloaded and built automatically with CMake's `FetchContent`, so you don't need to install it yourself.
+The build system is [nobcpp](https://github.com/FelixKimmerle/nobcpp), a single header in this repository. You need a C++20 compiler (the renderer itself is C++17), CMake and git. [SFML 3](https://www.sfml-dev.org/) is downloaded and built automatically, so you don't need to install it yourself.
 
 On Linux, SFML needs a few system development packages. SFML's Linux backend is X11-only, so these are X11 *client* libraries (not an X server). On Wayland the app runs through XWayland, which GNOME, KDE and most other compositors provide out of the box.
 
@@ -36,19 +36,16 @@ sudo pacman -S libxrandr libxcursor libxi systemd-libs mesa
 Then build:
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+c++ -std=c++20 -o nobcpp nobcpp.cpp   # once, it rebuilds itself afterwards
+./nobcpp release                      # builds build/release/TesseractRenderer
 ```
 
-```bash
-cmake --build build
-```
-
-The first configure takes a while because it clones and builds SFML.
+The first build takes a while because it clones and builds SFML.
 
 ## Usage
 
 ```bash
-./build/TesseractRenderer
+./build/release/TesseractRenderer
 ```
 
 | Key | Action |
